@@ -1,7 +1,10 @@
+# Backend (Django) Python 패키지 목록
+# 설치: pip install -r requirements.txt
+
 Django==4.2
-djangorestframework==3.16.1
-django-cors-headers==4.9.0
+djangorestframework==3.16.1   # REST API (ViewSet, Serializer)
+django-cors-headers==4.9.0  # 프론트엔드 도메인에서 API 호출 허용
 django_extensions==4.1
-psycopg2-binary==2.9.11
-python-dotenv==1.2.1
-gunicorn==25.1.0
+psycopg2-binary==2.9.11     # PostgreSQL 연결
+python-dotenv==1.2.1        # .env 파일 로드
+gunicorn==25.1.0            # 프로덕션 WSGI 서버 (Docker에서 사용)

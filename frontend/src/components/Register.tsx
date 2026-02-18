@@ -1,12 +1,17 @@
 "use client"
-import React, {ChangeEvent, FormEvent, useState} from 'react';
-import {Employee} from "@/types/type";
-import {useDispatch} from "react-redux";
+/**
+ * 직원 등록 폼 (components/Register.tsx)
+ * =====================================
+ * - 이름/나이/직무/언어/급여 입력 후 제출하면 POST /api/emp/ 로 새 직원을 등록합니다.
+ * - 등록 후 목록을 다시 불러옵니다 (fetchGetEmployeeInfos).
+ */
+import React, { ChangeEvent, FormEvent, useState } from "react";
+import { Employee } from "@/types/type";
+import { useDispatch } from "react-redux";
 import styled from "styled-components";
-import {tempEmp} from "@/redux/empSlice";
-import {fetchGetEmployeeInfos, fetchPostEmployeeInfos} from "@/redux/empApi";
-import {RootDispatch} from "@/redux/store";
-
+import { tempEmp } from "@/redux/empSlice";
+import { fetchGetEmployeeInfos, fetchPostEmployeeInfos } from "@/redux/empApi";
+import { RootDispatch } from "@/redux/store";
 
 export const Form = styled.form`
     display: flex;
@@ -51,7 +56,7 @@ const Register = () => {
     }
     return (
         <Form onSubmit={handleSubmit}>
-            <Label>Name
+            <Label>이름
                 <Input
                     type="text"
                     name="name"
@@ -59,7 +64,7 @@ const Register = () => {
                     onChange={handleChange}
                 />
             </Label>
-            <Label>Age
+            <Label>나이
                 <Input
                     type="number"
                     name="age"
@@ -67,7 +72,7 @@ const Register = () => {
                     onChange={handleChange}
                 />
             </Label>
-            <Label>Job
+            <Label>직무
                 <Input
                     type="text"
                     name="job"
@@ -75,7 +80,7 @@ const Register = () => {
                     onChange={handleChange}
                 />
             </Label>
-            <Label>Language
+            <Label>언어
                 <Input
                     type="text"
                     name="language"
@@ -83,7 +88,7 @@ const Register = () => {
                     onChange={handleChange}
                 />
             </Label>
-            <Label>Pay
+            <Label>급여
                 <Input
                     type="number"
                     name="pay"
